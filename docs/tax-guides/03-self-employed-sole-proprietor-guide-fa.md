@@ -1,254 +1,269 @@
-# راهنمای جامع Selbstständig و Einzelunternehmen در آلمان
+# راهنمای حقوقی، حسابداری و مالیاتی Selbstständig / Einzelunternehmen در آلمان
 
-**نسخه:** 1.0  
-**تاریخ مبنا:** 4 دسامبر 2026  
-**دامنه:** خوداشتغال، Einzelunternehmer، Gewerbe و Freiberufler
+**نسخه سند:** 1.1  
+**تاریخ بازبینی:** 4 دسامبر 2026  
+**دامنه:** Einzelunternehmen، Gewerbe و Freiberufler؛ محاسبه سود، مالیات و خروجی‌های رسمی.
 
-> این سند برای تعیین موضوعات، قواعد و محاسبات ماژول کسب‌وکار شخصی است. نرم‌افزار سفارشی می‌تواند مستقل باشد، اما خروجی‌های رسمی مانند Anlage EÜR، اظهارنامه Umsatzsteuer/Gewerbesteuer و E-Bilanz در موارد شمول باید با ساختار رسمی ELSTER/ERiC و Taxonomie همان سال مطابقت داشته باشند.
+> این سند مشخصات نیازمندی نرم‌افزار است، نه مشاوره مالیاتی فردی. تشخیص Gewerbe/Freiberufler، الزام Bilanz، Kleinunternehmer، فعالیت فرامرزی و وضعیت‌های خاص باید با واقعیت پرونده و قانون جاری تطبیق داده شود.
 
-## 1. تشخیص نوع فعالیت و وضعیت حقوقی
+## 1. محدوده نرم‌افزار و مرزبندی
 
-ابتدا ماهیت واقعی فعالیت مشخص شود:
+برنامه حسابداری **فاکتور صادر نمی‌کند** و جایگزین بخش فروش یا خرید نیست.
+- فاکتورهای فروش در بخش فروش یا سامانه خارجی صادر می‌شوند و نسخه آنها برای ثبت درآمد به حسابداری می‌آید.
+- فاکتورهای خرید و رسیدها از بخش خرید، تأمین‌کننده یا بارگذاری دستی وارد می‌شوند.
+- برنامه PDF/XML را دریافت، استخراج، کنترل و طبقه‌بندی می‌کند؛ ثبت حسابداری و محاسبات مالیاتی را انجام می‌دهد و اصل فایل را در مخزن نگهداری می‌کند.
+- صدور، شماره‌گذاری و ارسال فاکتور در این برنامه وجود ندارد.
+- کنترل فاکتور فروش ورودی برای ثبت درآمد و VAT است؛ کنترل فاکتور خرید برای هزینه/دارایی و Vorsteuerabzug است.
+- سیستم باید مستقل از فعال بودن بخش فروش یا خرید کار کند و ورود دستی/گروهی و انتقال فایل را پشتیبانی کند.
+
+## 2. تشخیص نوع فعالیت و وضعیت حقوقی
+
+ماهیت واقعی فعالیت تعیین‌کننده است:
 - Gewerbebetrieb طبق §15 EStG.
 - Freiberufliche/selbständige Arbeit طبق §18 EStG.
-- کشاورزی و جنگلداری طبق §13 EStG.
-- فعالیت با مقررات خاص حرفه‌ای یا صنفی.
+- کشاورزی و جنگلداری طبق §13 EStG در صورت وجود.
+- مقررات حرفه‌ای، صنفی، مجوز، Handwerksrolle و Berufsgenossenschaft حسب فعالیت.
 
-Einzelunternehmen شخصیت حقوقی مستقل از مالک ندارد. سود فعالیت در اظهارنامه Einkommensteuer مالک منعکس می‌شود. Gewerbesteuer اصولاً برای Gewerbebetrieb مطرح است؛ Freiberufler اصولاً Gewerbesteuer نمی‌پردازد. صرف انتخاب عنوان «Freelancer» یا «Selbstständig» تعیین‌کننده نیست؛ ماهیت واقعی کار و معیارهای قانونی مهم‌اند.
+Einzelunternehmen شخصیت حقوقی مستقل از مالک ندارد. سود به Einkommensteuer مالک منتقل می‌شود. Gewerbesteuer اصولاً برای Gewerbebetrieb مطرح است؛ Freiberufler اصولاً از آن معاف است. عنوان Freelancer به‌تنهایی تعیین‌کننده نیست.
 
-## 2. شروع فعالیت و ثبت‌های لازم
+## 3. شروع فعالیت و پرونده پایه
 
 - نام مالک، نشانی، تاریخ شروع، شرح فعالیت و محل کسب‌وکار.
-- Gewerbeanmeldung برای فعالیت Gewerbe در صورت لزوم.
+- Gewerbeanmeldung برای Gewerbe در صورت لزوم.
 - Fragebogen zur steuerlichen Erfassung از طریق ELSTER.
 - Steuernummer، USt-IdNr و Wirtschafts-Identifikationsnummer در صورت تخصیص.
-- Finanzamt، IHK/HWK، Berufsgenossenschaft و Handwerksrolle/مجوزها در صورت شمول.
-- تعیین روش Gewinnermittlung: EÜR یا Bilanz.
-- تعیین وضعیت VAT: Regelbesteuerung یا Kleinunternehmerregelung؛ Soll/Ist-Versteuerung در صورت مجاز بودن.
-- حساب بانکی، صندوق، روش دریافت وجه، درگاه پرداخت و ارز.
-- بررسی بیمه درمانی، بازنشستگی اجباری احتمالی، مسئولیت حرفه‌ای و بیمه‌های تجاری.
-
-## 3. نقشه راه ماژول
-
-1. تشخیص Gewerbe/Freiberufler و تکالیف ثبت.
-2. انتخاب روش سود و Kontenrahmen.
-3. ثبت درآمد، هزینه، بانک، صندوق، خرید و فروش.
-4. تعیین VAT و Tax Codes.
-5. مدیریت فاکتور، پیش‌پرداخت، مطالبات و بدهی‌ها.
-6. مدیریت دارایی، استهلاک، موجودی، خودرو، سفر و Homeoffice.
-7. مدیریت پیمانکاران و کارکنان.
-8. محاسبه Gewinn و Gewerbesteuer در صورت شمول.
-9. تهیه Anlage EÜR یا Bilanz/E-Bilanz و انتقال سود به Einkommensteuer.
-10. تطبیق Bescheid و ثبت پرداخت/بازپرداخت.
+- Finanzamt، IHK/HWK، BG، Handwerksrolle و مجوزها در صورت شمول.
+- روش Gewinnermittlung: EÜR یا Bilanz.
+- وضعیت VAT: Regelbesteuerung یا Kleinunternehmer؛ Soll/Ist-Versteuerung در صورت مجاز بودن.
+- حساب بانکی، صندوق، PSP، روش دریافت وجه و ارز.
+- بررسی بیمه درمانی، بازنشستگی اجباری احتمالی و بیمه‌های تجاری.
 
 ## 4. روش محاسبه سود: EÜR یا Bilanz
 
 ### 4.1 EÜR طبق §4 Abs. 3 EStG
-در صورت واجد شرایط بودن:
+اگر شخص واجد شرایط باشد:
 - Gewinn از Betriebseinnahmen منهای Betriebsausgaben و تعدیلات قانونی به دست می‌آید.
-- اصل Zufluss/Abfluss طبق §11 EStG اعمال می‌شود، با استثناهای قانونی؛ تاریخ فاکتور و دوره خدمت نیز باید جدا نگهداری شود.
-- دریافت/پرداخت جزئی، پیش‌پرداخت، هزینه‌های دارایی و کالاهای خاص نیازمند قواعد جدا هستند.
-- Privatentnahme و Privateinlage باید در بخش‌های مربوط منعکس شوند و با درآمد/هزینه عادی اشتباه نشوند.
-- برای هر کسب‌وکار جداگانه Anlage EÜR ارسال می‌شود.
-- در ELSTER 2026، راهنمای رسمی به Betriebseinnahmen، Betriebsausgaben، تعدیلات سود، Rücklagen/stille Reserven و Entnahmen/Einlagen اشاره می‌کند؛ Anlage AVEÜR نیز دارایی و تغییرات ارزش دفتری را پوشش می‌دهد.
-- Anlage SZ برای محاسبه Schuldzinsen غیرقابل‌کسر در موارد مربوط و سایر پیوست‌ها فقط در صورت شمول.
+- اصل Zufluss/Abfluss طبق §11 EStG با استثناهای قانونی اعمال می‌شود؛ تاریخ فاکتور، خدمت و پرداخت جدا ذخیره شوند.
+- دریافت/پرداخت جزئی، پیش‌پرداخت، دارایی‌ها و کالاهای خاص قواعد جدا دارند.
+- Privatentnahme و Privateinlage از درآمد/هزینه عادی جدا باشند.
+- برای هر Betrieb یک Anlage EÜR جداگانه ارسال شود.
+- Anlage AVEÜR برای دارایی‌ها و Anlage SZ برای محاسبه Schuldzinsen غیرقابل‌کسر در صورت شمول لحاظ شود.
+- ارسال Anlage EÜR اصولاً الکترونیکی و با داده‌ساختار رسمی است؛ PDF/CSV جایگزین آن نیست مگر استثنای قانونی.
 
 ### 4.2 Bilanzierung
-اگر الزام قانونی/مالیاتی یا انتخاب معتبر وجود داشته باشد:
-- ثبت تعهدی و تهیه Bilanz و GuV.
-- Forderungen، Verbindlichkeiten، موجودی، دارایی، استهلاک و Rückstellungen طبق قواعد مربوط.
-- تفاوت حسابداری تجاری و مالیاتی باید جداگانه نگهداری و تطبیق شود.
-- E-Bilanz طبق §5b EStG در موارد مشمول.
-- تغییر روش سود باید با بررسی شرایط، تاریخ اثر و آثار مالیاتی انجام شود؛ تغییر دلخواه و بدون بررسی مجاز فرض نشود.
+در صورت الزام یا انتخاب معتبر:
+- Bilanz و GuV و ثبت تعهدی.
+- Forderungen، Verbindlichkeiten، موجودی، دارایی، AfA و Rückstellungen.
+- تطبیق Handelsbilanz و Steuerbilanz.
+- E-Bilanz طبق §5b EStG در موارد شمول.
+- تغییر روش Gewinnermittlung فقط با بررسی شرایط، تاریخ اثر و آثار مالیاتی انجام شود.
 
 ## 5. SKR03 و SKR04
 
-- امکان انتخاب SKR03 یا SKR04 و تعریف حساب اختصاصی.
-- حساب‌های درآمد، هزینه، دارایی، بدهی، بانک، صندوق، VAT و حساب مالک جدا باشند.
-- هر حساب به فیلدهای Anlage EÜR یا سرفصل‌های Bilanz/GuV و در صورت لزوم Taxonomie E-Bilanz نگاشت شود.
-- شماره حساب، Umsatzsteuerschlüssel، Steuerschlüssel و BU-Schlüssel مفاهیم جدا هستند.
-- SKR03/SKR04 چارچوب‌های حسابداری شناخته‌شده‌اند، نه شماره حساب اجباری که Finanzamt برای تمام کسب‌وکارها صادر کند. خروجی رسمی باید با سرفصل‌ها و ساختار داده مالیاتی مطابقت کند.
-- Kontenrahmen، نسخه سال و نگاشت حساب‌ها باید قابل به‌روزرسانی باشد.
+- انتخاب Kontenrahmen و حساب اختصاصی.
+- حساب‌های درآمد، هزینه، دارایی، بدهی، بانک، صندوق، VAT و مالک جدا باشند.
+- نگاشت به Anlage EÜR یا Bilanz/GuV و Taxonomie E-Bilanz.
+- شماره حساب، Umsatzsteuerschlüssel، Steuerschlüssel و BU-Schlüssel مفاهیم متفاوت‌اند.
+- SKR03/SKR04 چارچوب‌های متداول حسابداری‌اند، نه شماره حساب اجباری یکسان صادرشده از سوی Finanzamt.
+- نسخه Kontenrahmen و نگاشت باید سالانه قابل به‌روزرسانی باشد.
 
-## 6. درآمد و فروش
+## 6. درآمد و اسناد فروش ورودی
 
 انواع درآمد:
-- فروش کالا، مواد، محصولات و خدمات.
-- قرارداد پروژه، مشاوره، خدمات دوره‌ای و سفارش.
-- پیش‌پرداخت، Abschlagsrechnung و Schlussrechnung.
+- کالا، محصول، مواد و خدمات.
+- قرارداد پروژه، مشاوره و خدمات دوره‌ای.
+- پیش‌پرداخت، Abschlagsrechnung و Schlussrechnung صادرشده در سیستم فروش/خارج از این برنامه.
 - دریافت نقدی، بانک، کارت، PayPal، Stripe و Marketplace.
-- فروش داخلی، EU و صادرات.
-- درآمد ارزی، خسارت، کمک‌هزینه، کمیسیون و درآمد جانبی.
+- فروش داخلی، اتحادیه اروپا و صادرات.
+- درآمد ارزی، خسارت، کمک‌هزینه و کمیسیون.
 - Sachentnahme و استفاده خصوصی از کالا/دارایی در موارد مشمول.
 
-برای هر فاکتور: مشتری، نشانی، USt-ID/Steuernummer در صورت نیاز، شماره یکتا، تاریخ صدور، زمان تحویل/خدمت، شرح، net، VAT، gross، ارز، نرخ تبدیل، سررسید، پرداخت و پروژه.
-مدیریت Mahnung، Forderungsausfall، Gutschrift، Storno، برگشت، تخفیف و اصلاح VAT.
+برای سند فروش ورودی: مشتری، شماره و تاریخ فاکتور، تاریخ تحویل/خدمت، شرح، net/VAT/gross، ارز، نرخ تبدیل، سررسید، پرداخت و پروژه استخراج/کنترل شود. برنامه فاکتور را تولید یا ارسال نمی‌کند.
 
-## 7. خریدها و Betriebsausgaben
+## 7. خرید و Betriebsausgaben
 
 گروه‌ها:
 - کالا، مواد، قطعات، بسته‌بندی، حمل و گمرک.
 - اجاره، انرژی، آب، تعمیر و نگهداری.
-- تلفن، اینترنت، نرم‌افزار، SaaS و Cloud.
+- تلفن، اینترنت، SaaS و Cloud.
 - تبلیغات، وب‌سایت، بازاریابی و کمیسیون.
-- Steuerberater، حسابدار، وکیل، Notar و مشاور تخصصی.
+- Steuerberater، حسابدار، وکیل، Notar و مشاور.
 - بانک، کارت و PSP.
 - بیمه تجاری و مسئولیت حرفه‌ای.
 - آموزش، کتاب، ابزار و تجهیزات.
 - IHK/HWK، BG، مجوز و عضویت.
 - سفر، هتل، حمل‌ونقل، پذیرایی و هدیه.
 - بهره، خسارت، دعاوی، استخدام و حقوق کارکنان.
-برای هر هزینه، هدف تجاری، مدرک، طرف معامله، تاریخ، VAT و سهم خصوصی/تجاری ثبت شود. ثبت حسابداری به‌تنهایی به معنای قابل‌کسر بودن مالیاتی نیست.
+
+برای هر هزینه هدف تجاری، مدرک، طرف معامله، تاریخ، VAT، سهم خصوصی/تجاری و روش پرداخت ثبت شود. ثبت حسابداری به‌تنهایی به معنای قابل‌کسر بودن مالیاتی نیست.
 
 ## 8. Umsatzsteuer / VAT
 
-طبقه‌بندی:
+طبقه‌بندی هر ردیف:
 - steuerbar/nicht steuerbar و steuerpflichtig/steuerfrei.
 - نرخ استاندارد، کاهش‌یافته یا مقررات خاص.
 - Vorsteuer قابل‌کسر، غیرقابل‌کسر یا تخصیص نسبی.
-- Kleinunternehmerregelung طبق §19 UStG؛ حدود گردش مالی و شرایط جاری باید برای سال موردنظر کنترل شوند.
+- Kleinunternehmerregelung طبق §19 UStG با حدود و شرایط سال مربوط.
 - Sollversteuerung یا Istversteuerung با احراز شرایط/مجوز.
-- innergemeinschaftliche Lieferung/Erwerb، USt-ID و Zusammenfassende Meldung.
-- محل ارائه خدمت، خدمات B2B/B2C فرامرزی و Reverse-Charge طبق §13b.
+- innergemeinschaftliche Lieferung/Erwerb، USt-ID و ZM.
+- محل ارائه خدمت، B2B/B2C فرامرزی و Reverse-Charge طبق §13b.
 - صادرات، واردات و Einfuhrumsatzsteuer.
-- پیش‌پرداخت، اصلاح فاکتور، برگشت و مطالبات وصول‌نشده.
-- UStVA ماهانه/فصلی و Jahreserklärung طبق تکلیف؛ OSS و Intrastat در صورت شمول.
-شماره فیلدها، شناسه‌ها و قالب ارسال باید از ELSTER/ERiC همان سال اخذ شوند.
+- پیش‌پرداخت، اصلاح، برگشت و Forderungsausfall.
+- UStVA ماهانه/فصلی و Jahreserklärung، OSS و Intrastat فقط در صورت شمول.
 
-## 9. فاکتور و E-Rechnung
+**تغییر مهم 2026:** نرخ کاهش‌یافته 7% برای خدمات رستوران و پذیرایی نسبت به غذا از 1 ژانویه 2026 اعمال می‌شود؛ نوشیدنی‌ها مشمول این کاهش عمومی نیستند. طبقه‌بندی اقلام فاکتور ورودی باید تفکیکی باشد.
 
-- الزامات §§14 و 14a UStG برای صدور فاکتور.
-- شماره یکتا، مشخصات طرفین، تاریخ، شرح، زمان تحویل، مبلغ خالص، نرخ و مبلغ VAT و سایر فیلدهای الزامی.
-- دریافت فاکتور ساختاریافته مطابق EN 16931 و قالب‌های معتبر XRechnung/ZUGFeRD.
-- PDF ساده به‌تنهایی E-Rechnung ساختاریافته نیست.
-- فایل XML اصلی و داده‌های قابل‌پردازش باید حفظ شوند.
-- مقررات شروع دریافت/صدور و دوره انتقالی با توجه به تاریخ، نوع معامله، طرفین و شرایط قانون جاری بررسی شوند؛ یک تاریخ ثابت را برای تمام سناریوها اعمال نکنید.
+## 9. E-Rechnung و مدیریت فاکتورهای ورودی
 
-## 10. دارایی، ابزار و استهلاک
+- برنامه باید از 1 ژانویه 2025 دریافت E-Rechnung ساختاریافته را پشتیبانی کند.
+- قالب‌های متداول: XRechnung و ZUGFeRD سازگار با EN 16931.
+- PDF ساده به‌تنهایی E-Rechnung ساختاریافته نیست، ولی ممکن است در دوره انتقالی و با شرایط قانونی به‌عنوان sonstige Rechnung دریافت شود.
+- XML اصلی در قالب دریافت‌شده حفظ و پردازش شود.
+- دوره‌های انتقالی §27 Abs. 38 UStG مربوط به صدور توسط صادرکننده‌اند: تا پایان 2026 امکان استفاده از کاغذ/قالب غیرساختاریافته طبق شرایط عمومی وجود دارد؛ برای صادرکنندگان با Umsatz سال قبل حداکثر 800,000 یورو تا پایان 2027 تمدید شده و برخی EDIها نیز با شرایط تا پایان 2027 مجازند.
+- نرم‌افزار ما عمدتاً دریافت‌کننده و پردازش‌کننده است؛ نباید به‌اشتباه الزام صدور را به ماژول حسابداری نسبت دهد.
+- فاکتور ناقص، تکراری، نامعتبر یا فاقد اطلاعات لازم باید برای بررسی انسانی علامت‌گذاری شود.
+
+منابع:
+- BMF FAQ: https://www.bundesfinanzministerium.de/Content/DE/FAQ/e-rechnung.html
+- §27 UStG: https://www.gesetze-im-internet.de/ustg_1980/__27.html
+- BMF تکمیلی 15.10.2026: https://www.bundesfinanzministerium.de/Content/DE/Downloads/BMF_Schreiben/Steuerarten/Umsatzsteuer/Umsatzsteuer-Anwendungserlass/2026-10-15-obligatorische-elektronische-rechnung.pdf
+
+## 10. مخزن اسناد و GoBD
+
+- حفظ فایل اصلی، XML اصلی، داده OCR و نسخه‌های اصلاح‌شده.
+- ثبت hash، زمان دریافت، منبع، کاربر، تغییرات و پیوند به ثبت حسابداری.
+- ثبت نهایی غیرقابل حذف بی‌ردپا؛ اصلاح از طریق Storno/Gegenbuchung.
+- قابلیت ردیابی از گزارش مالیاتی به حساب، ثبت، تراکنش و سند پشتیبان.
+- نگهداری و امکان دسترسی/ارائه داده در صورت مطالبه اداره مالیات.
+- مدت نگهداری بر اساس نوع سند و قانون مربوط تعیین شود؛ یک دوره ثابت برای همه مدارک اعمال نشود.
+- GoBD گواهی محصول یا استاندارد تجاری نرم‌افزار نیست؛ مجموعه اصول مرتبط با نظم، ثبت و نگهداری سوابق مالیاتی است.
+- آخرین اصلاح مهم GoBD در 14 ژوئیه 2025 منتشر شده است.
+
+منابع:
+- AO: https://www.gesetze-im-internet.de/ao_1977/
+- BMF GoBD 14.07.2025: https://www.bundesfinanzministerium.de/Content/DE/Downloads/BMF_Schreiben/Weitere_Steuerthemen/Abgabenordnung/2025-07-14-GoBD-2-aenderung.html
+
+## 11. دارایی، ابزار و استهلاک
 
 - ماشین‌آلات، رایانه، ابزار، مبلمان، خودرو و دارایی نامشهود.
-- تاریخ خرید، آماده استفاده، بهای تمام‌شده، Vorsteuer، عمر مفید، روش AfA و ارزش دفتری.
-- تفکیک تعمیر جاری از ایجاد/افزایش دارایی.
-- GWG و Sammelposten با سقف‌های قانونی سال خرید.
+- تاریخ خرید و آماده بهره‌برداری، بهای تمام‌شده، Vorsteuer، عمر مفید، AfA و ارزش دفتری.
+- تفکیک تعمیر جاری از دارایی.
+- GWG و Sammelposten با سقف سال تحصیل.
 - فروش، اسقاط، سرقت و انتقال به دارایی خصوصی.
-- Anlagenverzeichnis/Anlage AVEÜR و AfA-Spiegel در صورت نیاز.
-- برای دارایی مختلط، سهم استفاده تجاری و خصوصی و مدرک تخصیص ثبت شود.
+- Anlage AVEÜR/Anlagenverzeichnis در صورت لزوم.
+- استفاده مختلط باید با درصد و مدرک تخصیص ثبت شود.
 
-## 11. خودرو و سفر
+## 12. خودرو و سفر
 
-- خودروی خصوصی یا تجاری، درصد استفاده تجاری و خصوصی.
-- Fahrtenbuch یا روش قانونی مجاز؛ کیلومتر، تاریخ، مقصد و هدف.
+- خودروی خصوصی/تجاری، درصد استفاده و روش قانونی ارزیابی.
+- Fahrtenbuch یا روش مجاز دیگر؛ تاریخ، کیلومتر، مقصد و هدف.
 - سوخت/شارژ، تعمیر، بیمه، Kfz-Steuer، پارکینگ، عوارض، اجاره و AfA.
 - تفکیک مسیر خانه تا محل فعالیت از سفر تجاری.
 - استفاده خصوصی از خودروی تجاری و آثار ESt/USt.
 - سفر: مقصد، هدف، پروژه، تاریخ/ساعت، بلیت، هتل، غذا، بازپرداخت و رسید.
-- Verpflegungspauschalen از نرخ رسمی سال مربوط دریافت شوند.
+- Verpflegungspauschalen از نرخ رسمی همان سال خوانده شوند.
 
-## 12. Homeoffice و دفتر کار
+## 13. Homeoffice و دفتر کار
 
 - Tagespauschale و häusliches Arbeitszimmer دو قاعده متفاوت‌اند.
-- تعداد روزها، محل کار، مساحت اتاق، استفاده تقریباً انحصاری، هزینه اجاره و مخارج مرتبط.
-- بررسی Mittelpunkt فعالیت و اینکه محل کار دیگری در دسترس هست یا خیر.
-- از مطالبه دوگانه Pauschale و هزینه واقعی برای یک مورد جلوگیری شود.
-- مقررات جاری §4 Abs. 5 Nr. 6b/6c EStG و §9 EStG بررسی شوند.
+- تعداد روز، محل کار، متراژ، استفاده تقریباً انحصاری، هزینه واقعی و شرط Mittelpunkt بررسی شود.
+- از مطالبه دوگانه جلوگیری شود.
+- قواعد جاری §4 Abs. 5 Nr. 6b/6c و §9 EStG اعمال شوند.
 
-## 13. بیمه و هزینه‌های شخصی مالک
+## 14. بیمه و هزینه‌های شخصی مالک
 
 - بیمه تجاری ممکن است Betriebsausgabe باشد.
-- بیمه درمان، Pflege، بازنشستگی، Rürup و سایر بیمه‌های شخصی مالک ممکن است در پرونده شخصی Vorsorgeaufwand باشند، نه هزینه عملیاتی.
-- سهم پرداختی، سهم یارانه/کارفرما و بازپرداخت جدا شود.
+- بیمه درمان، Pflege، بازنشستگی و بیمه شخصی مالک معمولاً باید در پرونده شخصی Vorsorgeaufwand بررسی شود، نه به‌عنوان هزینه عملیاتی کسب‌وکار.
+- سهم پرداختی، یارانه/بازپرداخت و سهم دیگران جدا شود.
 - مالک Einzelunternehmen برای خودش حقوق کارمندی ثبت نمی‌کند؛ برداشت پول Privatentnahme است.
 
-## 14. پیمانکار فرعی و کارکنان
+## 15. پیمانکار فرعی و کارکنان
 
-### 14.1 Subunternehmer
-- قرارداد، شرح خدمت، تحویل، فاکتور، مدرک پرداخت و وضعیت مالیاتی.
-- بررسی USt-ID و §13b UStG.
-- در ساخت‌وساز، Bauabzugsteuer طبق §§48 ff EStG و Freistellungsbescheinigung بررسی شود.
-- Scheinselbständigkeit بر اساس واقعیت رابطه کاری و نه صرف عنوان قرارداد ارزیابی شود.
-- پیمانکار خارجی: محل خدمت، مالیات تکلیفی، VAT و DBA بررسی شود.
+### 15.1 Subunternehmer
+- قرارداد، شرح خدمت، تحویل، فاکتور ورودی، پرداخت و وضعیت مالیاتی.
+- بررسی USt-ID و §13b.
+- ساخت‌وساز: Bauabzugsteuer طبق §§48 ff EStG و Freistellungsbescheinigung.
+- Scheinselbständigkeit بر اساس واقعیت رابطه کاری، نه صرف عنوان قرارداد.
+- پیمانکار خارجی: محل خدمت، مالیات تکلیفی، VAT و DBA.
 
-### 14.2 کارکنان
+### 15.2 کارکنان
 - قرارداد، ساعات، حقوق، مزایا، مرخصی، بیماری و تاریخ خروج.
-- Lohnsteuer، Sozialversicherung، ELStAM، DEÜV، Beitragsnachweis و Lohnsteuerbescheinigung.
+- Lohnsteuer، SV، ELStAM، DEÜV، Beitragsnachweis و Lohnsteuerbescheinigung.
 - Minijob، Midijob، Werkstudent و Azubi.
 - Mindestlohn، Arbeitszeit، Urlaub، Entgeltfortzahlung و BG.
-- حقوق مالک به خودش هزینه حقوق نیست؛ برداشت خصوصی است.
+- حقوق مالک به خودش هزینه حقوق نیست؛ Privatentnahme.
 
-## 15. وام، سرمایه و برداشت خصوصی
+## 16. وام، سرمایه و برداشت خصوصی
 
-- اصل وام دریافتی درآمد نیست؛ بازپرداخت اصل وام هزینه نیست.
+- اصل وام دریافتی درآمد نیست؛ بازپرداخت اصل هزینه نیست.
 - بهره و کارمزد بر اساس هدف وام و قواعد کسر مالیاتی بررسی شوند.
 - Privateinlage و Privatentnahme جدا ثبت شوند.
 - برداشت مالک هزینه عملیاتی نیست.
 - Sachentnahme یا استفاده خصوصی از دارایی/کالا ممکن است آثار ESt و USt داشته باشد.
-- هزینه شخصی، جریمه و پرداخت خانوادگی نباید بدون مبنای قانونی به هزینه تجاری منتقل شود.
+- هزینه شخصی، جریمه و پرداخت خانوادگی بدون مبنای قانونی به هزینه تجاری منتقل نشود.
 
-## 16. Gewerbesteuer
+## 17. Gewerbesteuer
 
 - فقط اگر فعالیت Gewerbebetrieb و شرایط شمول برقرار باشد.
 - Gewerbeertrag از سود با Hinzurechnungen و Kürzungen قانونی محاسبه شود.
-- Freibetrag برای اشخاص حقیقی/شرکت‌های اشخاص طبق قانون جاری اعمال شود.
-- Messbetrag و Hebesatz شهرداری در محاسبه نقش دارند.
-- اعتبار احتمالی Gewerbesteuer در Einkommensteuer طبق §35 EStG محاسبه شود.
-- Freiberufler اصولاً Gewerbesteuer ندارد؛ تشخیص نادرست نوع فعالیت می‌تواند نتیجه را تغییر دهد.
+- Freibetrag قانونی اشخاص حقیقی/شرکت‌های اشخاص و Messbetrag و Hebesatz شهرداری لحاظ شوند.
+- اعتبار احتمالی طبق §35 EStG در Einkommensteuer مالک اعمال شود.
+- Freiberufler اصولاً Gewerbesteuer ندارد؛ تشخیص نادرست نوع فعالیت نتیجه را تغییر می‌دهد.
 
-## 17. خروجی‌ها و فرم‌های رسمی
+## 18. خروجی‌ها و فرم‌های رسمی
 
-با توجه به روش سود و نوع فعالیت:
-- Anlage EÜR برای روش Einnahmenüberschussrechnung.
-- Anlage AVEÜR برای دارایی‌ها/Anlageverzeichnis.
-- Anlage SZ برای Schuldzinsen غیرقابل‌کسر در صورت شمول.
-- Anlage G برای Gewerbebetrieb یا Anlage S برای Freiberufler/selbständige Arbeit.
+با توجه به وضعیت:
+- Anlage EÜR برای روش EÜR؛ برای هر Betrieb جداگانه.
+- Anlage AVEÜR برای دارایی‌ها و Anlage SZ در صورت شمول.
+- Anlage G برای Gewerbebetrieb یا Anlage S برای selbständige Arbeit/Freiberufler.
 - Einkommensteuererklärung مالک و Anlageهای شخصی.
 - Gewerbesteuererklärung در صورت شمول.
-- Umsatzsteuer-Voranmeldung و Umsatzsteuer-Jahreserklärung.
-- Zusammenfassende Meldung، OSS و Intrastat در صورت شمول.
-- Bilanz، GuV و E-Bilanz طبق §5b EStG در صورت الزام به Bilanzierung.
+- UStVA و USt-Jahreserklärung.
+- ZM، OSS و Intrastat در صورت شمول.
+- Bilanz، GuV و E-Bilanz طبق §5b EStG در صورت الزام/انتخاب Bilanzierung.
 - Lohnsteuer-Anmeldung و گزارش‌های حقوق در صورت داشتن کارکنان.
-ELSTER راهنمای رسمی Anlage EÜR را منتشر می‌کند؛ در نسخه 2026، علاوه بر EÜR، راهنمای AVEÜR و SZ نیز وجود دارد. برای هر سال باید فرم و schema واقعی همان سال بارگذاری شود. PDF/CSV گزارش کمکی است و جایگزین انتقال رسمی داده‌ساختار نیست.
+- فرم، شماره خط، Kennzahl، schema و XML از ELSTER/ERiC همان سال دریافت شوند.
+- PDF/CSV خروجی کمکی است و جایگزین انتقال رسمی داده‌ساختار نیست.
 
-## 18. انتقال سود به Einkommensteuer شخصی
+**Anlage EÜR 2026:** نسخه رسمی 2026 در سپتامبر 2026 منتشر شده و شامل فیلدهای جدید/به‌روز برای اطلاعات Betrieb، درآمدها، هزینه‌ها و پیوست‌های مرتبط است. برای هر سال، schema و Kennzahlen همان سال بارگذاری شود؛ شماره خط یا Kennzahl در برنامه hard-code نشود.
+
+منابع:
+- ELSTER راهنمای EÜR 2026: https://www.elster.de/elsterweb/helpGlobal?themaGlobal=help_euer_ufa_77_2026
+- BMF Anlage EÜR 2026: https://www.bundesfinanzministerium.de/Content/DE/Downloads/BMF_Schreiben/Steuerarten/Einkommensteuer/2026-09-01-anlage-EUER-2026.pdf
+
+## 19. انتقال سود به Einkommensteuer
 
 - سود نهایی EÜR/Bilanz به Anlage G یا S منتقل شود.
-- Gewerbesteuer و اعتبار §35 EStG جداگانه لحاظ شوند.
+- Gewerbesteuer و اعتبار §35 EStG جدا محاسبه شوند.
 - بیمه شخصی، فرزندان، اجاره شخصی، درآمد سرمایه و سایر درآمدها در ماژول Einkommensteuer بمانند.
 - Privatentnahme به‌عنوان هزینه یا درآمد دوباره وارد نشود.
 - زیان‌ها و فعالیت‌های متعدد طبق قواعد قانونی تهاتر/انتقال داده شوند.
 
-## 19. قوانین اصلی
+## 20. قوانین اصلی
 
-- EStG: §4 و §4 Abs. 3 برای Gewinn/EÜR، §11 برای Zufluss/Abfluss، §§15/18 برای نوع درآمد، §19 برای حقوق، §32a برای تعرفه، §35 برای اعتبار Gewerbesteuer، §§48 ff برای Bauabzugsteuer.
-- EStDV: جزئیات اظهار و انتقال Anlage EÜR.
-- AO: ثبت، اظهار، ابلاغ، مهلت و رسیدگی.
-- HGB: الزام Bilanz در موارد مشمول.
-- UStG و UStDV: VAT، فاکتور، Vorsteuer، §13b و §19.
-- GewStG: Gewerbesteuer.
-- SGB IV، SvEV و DEÜV: بیمه و گزارش حقوق.
-- MiLoG، ArbZG، BUrlG و EFZG: الزامات کارفرمایی.
-- DBAها برای فعالیت و درآمد خارجی.
+EStG، EStDV، AO، HGB در موارد الزام Bilanz، UStG/UStDV، GewStG، SGB IV/SvEV/DEÜV، MiLoG، ArbZG، BUrlG، EFZG و DBAهای مرتبط.
 
-## 20. داده‌های لازم برای هر رویداد
+## 21. مدل داده پیشنهادی
 
-شناسه، نوع رویداد، تاریخ سند/دریافت/تحویل/پرداخت/سررسید، طرف معامله، شرح، net/VAT/gross، ارز و نرخ تبدیل، روش پرداخت، حساب SKR، Tax Code، پروژه، مرکز هزینه، سهم خصوصی/تجاری، سند پشتیبان، وضعیت پرداخت و Anlage/خروجی هدف.
+SoleTrader، TaxRegistration، BusinessActivity، BusinessPremise، FiscalYear، AccountingMethod، Account، AccountMapping، TaxCode، VATCode، CustomerReference، Supplier، Subcontractor، IncomingDocument، DocumentVersion، ExtractedInvoiceData، InvoiceReference، Payment، BankTransaction، CashTransaction، JournalEntry/Line، Project، CostCenter، Asset، DepreciationSchedule، InventoryItem، Vehicle، Trip، HomeOfficeRecord، InsurancePolicy، Employee، PayrollRun، PrivateContribution، PrivateWithdrawal، TaxReturn، TaxPeriod، TaxAssessmentNotice، AuditEvent، RuleVersion، SchemaVersion، ExportJob و TransmissionReceipt.
 
-## 21. آزمون‌های محاسباتی و کنترل
+## 22. آزمون‌های محاسباتی و کنترل
 
-- تشخیص Gewerbe در برابر Freiberufler و اثر GewSt.
-- EÜR در برابر Bilanz و تاریخ شناسایی درآمد/هزینه.
+- Gewerbe در برابر Freiberufler و اثر GewSt.
+- EÜR در برابر Bilanz و Zufluss/Abfluss.
 - Kleinunternehmer در برابر Regelbesteuerung با حدود سال جاری.
 - VAT داخلی، §13b، EU، صادرات و واردات.
-- فاکتور، E-Rechnung، پیش‌پرداخت، Storno و برگشت.
-- خودرو، Fahrtenbuch، سفر و Homeoffice.
-- AfA، GWG، Sammelposten و فروش دارایی.
-- هزینه مختلط، لباس، پذیرایی، هدیه و بیمه شخصی.
+- ورود PDF/XML و E-Rechnung، فایل تکراری و سند ناقص.
+- خودرو، Homeoffice، ابزار، لباس، سفر و بیمه.
+- دارایی، AfA، GWG، Sammelposten و فروش.
 - پیمانکار، Bauabzugsteuer و Scheinselbständigkeit.
 - Payroll، Minijob و کارکنان.
 - Privatentnahme، Privateinlage، وام و بهره.
 - انتقال سود به Anlage G/S و اظهارنامه شخصی.
-- اعتبارسنجی XML/فرم رسمی ELSTER/ERiC و E-Bilanz در صورت شمول.
+- اعتبارسنجی فرم/Schema رسمی ELSTER/ERiC و E-Bilanz.
+- پیوند گزارش تا سند اصلی، ثبت حسابداری و رسید ارسال.
 
-## 22. منابع رسمی
+## 23. منابع رسمی
 
 - EStG: https://www.gesetze-im-internet.de/estg/
 - EStDV: https://www.gesetze-im-internet.de/estdv/
@@ -257,14 +272,14 @@ ELSTER راهنمای رسمی Anlage EÜR را منتشر می‌کند؛ در 
 - UStG: https://www.gesetze-im-internet.de/ustg_1980/
 - UStDV: https://www.gesetze-im-internet.de/ustdv_1980/
 - GewStG: https://www.gesetze-im-internet.de/gewstg/
-- ELSTER — همه فرم‌ها: https://www.elster.de/eportal/formulare-leistungen/alleformulare
-- ELSTER — Anlage EÜR: https://www.elster.de/eportal/formulare-leistungen/alleformulare/euer
+- ELSTER: https://www.elster.de/
+- BMF: https://www.bundesfinanzministerium.de/
 - DATEV: https://www.datev.de/
 - IHK: https://www.ihk.de/
 - ZDH/HWK: https://www.zdh.de/
 - Deutsche Rentenversicherung: https://www.deutsche-rentenversicherung.de/
 - Minijob-Zentrale: https://www.minijob-zentrale.de/
 
-## 23. نکته نهایی
+## 24. مدیریت نسخه
 
-حدود Kleinunternehmer، نرخ VAT، GWG، AfA، Verpflegungspauschalen، سقف‌ها، نرخ Gewerbesteuer، فرم‌ها، Anlageها و schemaها باید سالانه کنترل شوند. برای وضعیت‌های مرزی (Freiberufler/Gewerbe)، تغییر روش Gewinnermittlung، فعالیت بین‌المللی، ساخت‌وساز، خودرو مختلط و کارکنان، قواعد ویژه و نظر متخصص لازم است.
+حدود Kleinunternehmer، نرخ VAT، GWG، AfA، Verpflegungspauschalen، سقف‌ها، نرخ Gewerbesteuer، فرم‌ها و schemaها باید RuleVersion/SchemaVersion داشته باشند. هر تغییر باید منبع رسمی، تاریخ اعتبار، اثر محاسباتی و آزمون رگرسیون داشته باشد.

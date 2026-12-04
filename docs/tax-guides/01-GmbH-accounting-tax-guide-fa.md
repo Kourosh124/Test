@@ -162,7 +162,12 @@ GmbH شخص حقوقی مستقل است. دفاتر و اظهارنامه‌ه�
 
 برای هر دوره حقوق، برنامه باید امکان کنترل تغییرات قرارداد، ساعات و غیبت، مزایای غیرنقدی، پرداخت‌های یک‌باره، اصلاح حقوق دوره قبل، پرداخت علی‌الحساب و تطبیق جمع Payroll با حسابداری کل را فراهم کند. اصلاح Payroll بسته‌شده باید مستند و قابل ردیابی باشد.
 
-**پارامترهای نمونه سال 2026 که باید نسخه‌دار باشند:** حداقل دستمزد عمومی 13.90 یورو در ساعت؛ حد Minijob برابر 603 یورو در ماه؛ محدوده Übergangsbereich/Midijob از 603.01 تا 2,000 یورو در ماه. برای 2027 حداقل دستمزد 14.60 یورو و حد Minijob برابر 633 یورو اعلام شده است. این ارقام فقط مقادیر سالانه‌اند و نباید به‌صورت ثابت برای سال‌های دیگر استفاده شوند. سقف‌های بیمه‌ای، نرخ‌ها، Zusatzbeitrag، Sachbezugswerte و سایر Rechengrößen باید برای هر سال از منابع رسمی دریافت شوند.
+**پارامترهای نمونه سال 2026 که باید نسخه‌دار باشند:** حداقل دستمزد عمومی 13.90 یورو در ساعت؛ حد Minijob برابر 603 یورو در ماه؛ محدوده Übergangsbereich/Midijob از 603.01 تا 2,000 یورو در ماه. برای 2027 حداقل دستمزد 14.60 یورو و حد Minijob برابر 633 یورو اعلام شده است. این ارقام فقط مقادیر سالانه‌اند و نباید به‌صورت ثابت برای سال‌های دیگر استفاده شوند. برای 2026، نمونه‌ای از سقف‌های مهم شامل Beitragsbemessungsgrenze عمومی Renten-/Arbeitslosenversicherung برابر 8,450 یورو در ماه و Kranken-/Pflegeversicherung برابر 5,812.50 یورو در ماه است؛ Jahresarbeitsentgeltgrenze عمومی Krankenversicherung برابر 77,400 یورو در سال است. سقف‌های بیمه‌ای، نرخ‌ها، Zusatzbeitrag، Sachbezugswerte و سایر Rechengrößen باید برای هر سال و وضعیت بیمه‌ای از منابع رسمی دریافت شوند.
+
+منابع رسمی پارامترهای 2026:
+- BMAS – Sozialversicherungsrechengrößen-Verordnung 2026: https://www.bmas.de/DE/Service/Gesetze-und-Gesetzesvorhaben/sozialversicherungs-rechengroessenverordnung-2026.html
+- BMAS – Mindestlohn 2026/2027: https://www.bmas.de/DE/Arbeit/Arbeitsrecht/Mindestlohn/Informationen-zum-Mindestlohn/informationen-zum-mindestlohn-deutsch.html
+- Geringfügigkeitsgrenze 2026/2027: https://www.bundesanzeiger.de/pub/publication/VaPRG6wPGXte9CM3jI4/content/VaPRG6wPGXte9CM3jI4/BAnz%20AT%2020.11.2025%20B1.pdf
 
 ### 10.2 فایل خروجی حقوق برای پرونده Einkommensteuer
 
@@ -179,12 +184,15 @@ GmbH شخص حقوقی مستقل است. دفاتر و اظهارنامه‌ه�
 ### 11.1 Körperschaftsteuer و Solidaritätszuschlag
 - از نتیجه حسابداری به درآمد مشمول مالیات با تعدیلات قانونی برسید.
 - هزینه‌های غیرقابل‌کسر، درآمدهای معاف، زیان‌ها، Rückstellungen و معاملات وابسته بررسی شوند.
-- KSt و SolZ با نرخ و قانون همان دوره محاسبه شوند.
+- KSt و SolZ با نرخ و قانون همان دوره محاسبه شوند. طبق §23 KStG در وضعیت قانونی بازبینی‌شده برای این سند، نرخ KSt برای دوره‌های ارزیابی تا 2027 برابر 15% است و از 2028 به‌تدریج کاهش می‌یابد: 2028 برابر 14%، 2029 برابر 13%، 2030 برابر 12%، 2031 برابر 11% و از 2032 به بعد 10%. برنامه باید نرخ را بر اساس Veranlagungszeitraum مربوط اعمال کند و این جدول را با هر اصلاح قانونی بازبینی کند.
 - Körperschaftsteuererklärung و پیوست‌های سال مربوط تهیه شود.
+
+منبع رسمی نرخ و جدول کاهش: https://www.gesetze-im-internet.de/kstg_1977/__23.html
 
 ### 11.2 Gewerbesteuer
 - Gewerbeertrag با Hinzurechnungen و Kürzungen قانونی محاسبه شود.
-- Steuermessbetrag و Hebesatz شهرداری در محاسبه دخیل‌اند.
+- Steuermessbetrag بر اساس Steuermesszahl قانونی (در حالت عمومی 3.5%) و Gewerbeertrag محاسبه می‌شود؛ سپس Hebesatz شهرداری مربوط اعمال می‌شود. در صورت وجود Betriebsstätten در چند شهرداری، قواعد تقسیم Gewerbesteuermessbetrag نیز باید بررسی شود.
+- Hebesatz باید برای محل و سال مربوط ثبت/کنترل شود و نباید به‌صورت یک نرخ ثابت سراسری فرض شود.
 - Freibetrag مربوط به اشخاص حقیقی/شرکت‌های اشخاص را به GmbH تعمیم ندهید؛ GmbH اصولاً از Freibetrag شخصی برخوردار نیست.
 - GewSt-Erklärung، Vorauszahlungen و Bescheid تطبیق شوند.
 

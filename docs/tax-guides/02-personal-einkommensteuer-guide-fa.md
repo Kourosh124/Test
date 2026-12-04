@@ -182,12 +182,16 @@ Rentenbezugsmitteilung، نوع مستمری، سال شروع، سهم مشمو
 
 منابع:
 - ELSTER فرم‌ها: https://www.elster.de/eportal/formulare-leistungen/alleformulare
-- ELSTER راهنمای EÜR 2026: https://www.elster.de/elsterweb/helpGlobal?themaGlobal=help_euer_ufa_77_2026
+- ELSTER راهنمای EÜR 2026 (برای فعالیت‌های دارای Anlage EÜR؛ جزئیات آن در سند Einzelunternehmen مرجع اصلی است): https://www.elster.de/elsterweb/helpGlobal?themaGlobal=help_euer_ufa_77_2026
 - BMF Anlage EÜR 2026: https://www.bundesfinanzministerium.de/Content/DE/Downloads/BMF_Schreiben/Steuerarten/Einkommensteuer/2026-09-01-anlage-EUER-2026.pdf
 
-## 15. Steuerbescheid، اعتراض و پرداخت
+## 15. تکلیف تسلیم، ارسال رسمی و مهلت‌ها
 
-- ثبت اظهارنامه ارسال‌شده، زمان ارسال، نسخه داده و Transmissionsbestätigung.
+- تکلیف تسلیم باید برای هر سال و شخص جداگانه طبق EStG و AO بررسی شود؛ دریافت حقوق به‌تنهایی به معنی الزام یا عدم الزام قطعی به اظهارنامه نیست. چند کارفرما، درآمدهای جانبی، مزایای مشمول Progressionsvorbehalt، کلاس‌های مالیاتی زوجین، درخواست Finanzamt و سایر شرایط می‌توانند تکلیف تسلیم ایجاد کنند.
+- طبق §25 Abs. 4 EStG، در موارد مشخصی که درآمدهای مشمول Gewinnermittlung طبق §§13، 15 یا 18 وجود دارد، ارسال الکترونیکی اصولاً الزامی است؛ استثناهای قانونی و امکان درخواست Härtefall باید بررسی شوند. ELSTER راهنمای همان سال را مرجع عملی کنترل قرار دهید.
+- مهلت عمومی §149 AO در نبود قاعده خاص، هفت ماه پس از پایان سال تقویمی است؛ مهلت پرونده‌هایی که توسط Steuerberater/نماینده مجاز تهیه می‌شوند، تمدیدها، تعطیلات و مقررات ویژه ممکن است متفاوت باشد. تاریخ قطعی را برای هر سال از قانون و اطلاعیه رسمی تعیین کنید؛ یک deadline ثابت در برنامه hard-code نشود.
+- این نرم‌افزار آفلاین است و اظهارنامه را ارسال نمی‌کند. اگر انتقال الکترونیکی الزامی باشد، کاربر/نماینده باید اظهارنامه را در ELSTER یا نرم‌افزار مجاز دیگر تکمیل و ارسال کند. خروجی PDF/CSV یا گزارش داخلی لزوماً فایل قابل import در ELSTER نیست؛ قابلیت پذیرش هر قالب باید برای همان فرم/سال و ابزار مقصد جداگانه تأیید شود.
+- ثبت اظهارنامه ارسال‌شده، زمان ارسال، نسخه داده و Transmissionsbestätigung فقط پس از آنکه کاربر مدرک ارسال را وارد/تأیید کرد.
 - ثبت Steuerbescheid، تاریخ ابلاغ و مبلغ.
 - مقایسه اظهارنامه با Bescheid و مستندسازی اختلاف.
 - بررسی Vorläufigkeitsvermerk و Vorbehalt der Nachprüfung.

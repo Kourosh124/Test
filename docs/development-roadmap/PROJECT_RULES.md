@@ -80,3 +80,12 @@
 - **GmbH:** خارج از v1؛ فقط در مجموعه نسخه بعد، راهنمای 01 و چک‌لیست تخصصی GmbH مرتبط با آن استفاده می‌شود. هیچ کنترل GmbH نباید به‌عنوان الزام v1 وارد شود.
 
 **شرط غیرقابل‌چشم‌پوشی:** هیچ مرحله‌ای صرفاً با موفقیت تست‌های فنی بسته نمی‌شود؛ بازبینی انطباق با راهنمای اصلی و چک‌لیست تخصصی مرتبط، همراه با شواهد ثبت‌شده، جزء معیار پذیرش همان مرحله است.
+
+### نام دقیق فایل‌های چک‌لیست تخصصی
+
+- حوزه Einkommensteuer شخصی: `docs/tax-guides/02-personal-einkommensteuer-checklist-fa.md` در کنار راهنمای اصلی `docs/tax-guides/02-personal-einkommensteuer-guide-fa.md`.
+- حوزه Selbstständig / Einzelunternehmen: `docs/tax-guides/03-self-employed-sole-proprietor-checklist-fa.md` در کنار راهنمای اصلی `docs/tax-guides/03-self-employed-sole-proprietor-guide-fa.md`.
+- کنترل‌های مشترک حسابداری و ابزارها: `docs/tax-guides/04-common-accounting-engines-and-tools-checklist-fa.md` در کنار راهنمای اصلی `docs/tax-guides/04-common-accounting-engines-and-tools-fa.md`.
+- GmbH نسخه آینده: `docs/tax-guides/01-GmbH-accounting-tax-guide-fa.md` و چک‌لیست تخصصی مربوط به آن؛ این مجموعه خارج از نسخه اول است.
+
+چک‌لیست‌های فنی هر مرحله نیز در `docs/development-roadmap/checklists/` قرار دارند و باید هم‌زمان با چک‌لیست تخصصی مرتبط تکمیل شوند.

@@ -24,7 +24,7 @@
 ## نسخه بعد — GmbH
 
 - [سند راهنمای GmbH](../gmbh/01-gmbh-domain-and-accounting.md)
-- [چک‌لیست مستقل GmbH](gmbh-development-checklist.md)
+- [چک‌لیست مستقل GmbH](../gmbh/gmbh-development-checklist.md)
 
 ## روش استفاده
 

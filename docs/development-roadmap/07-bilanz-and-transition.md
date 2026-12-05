@@ -56,7 +56,7 @@ Double-entry bookkeeping، Journal، Hauptbuch، Debitoren/Kreditoren، OPOS، S
 تست توازن journal، posting معکوس، OPOS، گزارش‌های تجمعی، دارایی/AfA، سناریوی انتقال با اقلام دارایی/مطالبات/بدهی و توقف در صورت عدم تطبیق.
 
 ## خروجی و شرط پایان
-Bilanz engine و workflow انتقال. بسته‌شدن منوط به checklist سند 03 و بازبینی متخصص است.
+Bilanz engine و workflow انتقال. بسته‌شدن منوط به تطبیق با راهنمای تخصصی 03 و چک‌لیست کمکی همان راهنما (`docs/tax-guides/03-self-employed-sole-proprietor-checklist-fa.md`) و بازبینی متخصص است؛ در هر تعارض، متن راهنمای تخصصی 03 ملاک قطعی است.
 
 ## تکمیل دامنه Bilanz بر اساس راهنمای 03 و راهنمای مشترک 04
 

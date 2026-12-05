@@ -24,3 +24,17 @@
 - [ ] خروجی برای بازبینی و ارسال جداگانه کاربر است؛ ارسال مستقیم ELSTER/Finanzamt وجود ندارد.
 
 **دروازه عبور:** تمام خروجی‌ها به راهنمای تخصصی و نسخه فرم همان سال قابل ردیابی باشند.
+
+## تکمیل پوشش راهنمای 02
+- [ ] هر هفت Einkunftsarten راهنمای 02، در صورت وجود در پرونده، پوشش داده شده‌اند.
+- [ ] اقامت مالیاتی، تکلیف تسلیم، وضعیت تأهل و تاریخچه خانوادگی ثبت و آزموده می‌شوند.
+- [ ] Lohnsteuerbescheinigung سالانه از فیش ماهانه تفکیک و با آن تطبیق داده می‌شود.
+- [ ] Anlageهای N، G/S، L، V، KAP/KAP-INV، R/R-AV/bAV، SO، AUS، Kind و Vorsorge/Sonderausgaben بر اساس شرایط و سال پوشش داده می‌شوند.
+- [ ] Werbungskosten شامل سفر، Entfernungspauschale، Homeoffice و Arbeitszimmer، ابزار، آموزش و Doppelte Haushaltsführung آزموده شده است.
+- [ ] Sonderausgaben، Vorsorgeaufwendungen، فرزندان، Kindergeld، Kinderfreibetrag و Günstigerprüfung پوشش داده شده‌اند.
+- [ ] حمایت از افراد تحت تکفل §33a، außergewöhnliche Belastungen §33 و خدمات §35a با مدارک و شروط مربوط آزموده شده‌اند.
+- [ ] درآمد خارجی، DBA، مالیات خارجی، Freistellung/Anrechnung و Progressionsvorbehalt پوشش داده شده‌اند.
+- [ ] Verlustausgleich، Verlustrücktrag و Verlustvortrag با نمونه مرجع آزموده شده‌اند.
+- [ ] Steuerbescheid، اختلاف، Nachzahlung/Erstattung و ثبت Einspruch در محدوده راهنما مدیریت می‌شوند.
+- [ ] نرخ‌ها، مبالغ سالانه، مهلت‌ها و فرم‌ها نسخه‌دارند و مقدار ثابت دائمی در کد ندارند.
+- [ ] انتقال داده از Einzelunternehmen/GmbH فقط فایل‌محور، با کنترل هویت/سال/تکرار و تأیید کاربر است.

@@ -11,11 +11,11 @@
 
 در مسیر dense fused که وزن را با `fkey` و `fidx` می‌خواند، وزن هر Expert انتخاب و در صورت نیاز با `frange` جدا می‌شود، اما `LinearFP16` با bias برابر `None` ساخته می‌شد. در مقابل، checkpointهای GPT-OSS BF16 دارای tensorهای جداگانه با نام‌های `{fkey}_bias` هستند.
 
-Patch، bias همان Expert را با `fidx` می‌خواند، فقط در حالتی که `frange_dim == 0` باشد آن را با همان بازهٔ خروجی برش می‌دهد، سپس با `pad_out` پد می‌کند و `weight_scale` را نیز روی آن اعمال می‌کند. وقتی bias در checkpoint وجود نداشته باشد، رفتار قبلی حفظ می‌شود.
+Patch، bias همان Expert را با `fidx` می‌خواند. اگر `finterleaved=True` باشد، دقیقاً همان انتخاب strided اعمال‌شده روی وزن را روی bias نیز انجام می‌دهد؛ در حالت غیر interleaved از برش پیوسته استفاده می‌کند. سپس bias با `pad_out` پد می‌شود و `weight_scale` نیز روی آن اعمال می‌شود. وقتی bias در checkpoint وجود نداشته باشد، رفتار قبلی حفظ می‌شود.
 
 برای GPT-OSS، این پوشش مورد انتظار است:
 
-- `experts.gate_up_proj_bias`: انتخاب Expert و برش Gate یا Up با `frange`.
+- `experts.gate_up_proj_bias`: انتخاب Expert و انتخاب درهم‌تنیدهٔ Gate یا Up با همان الگوی strided که برای وزن fused استفاده می‌شود.
 - `experts.down_proj_bias`: انتخاب Expert بدون برش fused.
 - Router bias مسیر جداگانه‌ای دارد و این patch آن را تغییر نمی‌دهد.
 
@@ -42,8 +42,8 @@ git diff -- exllamav3/modules/linear.py
 1. `git diff --check` باید بدون خطا تمام شود.
 2. یک تست کوچک بارگذاری روی یک لایه انجام دهید و وجود biasهای Gate، Up و Down را برای دست‌کم دو Expert بررسی کنید.
 3. مقدار bias بارگذاری‌شده را با برش متناظر tensorهای checkpoint مقایسه کنید:
-   - Gate: `gate_up_proj_bias[expert, 0:intermediate_size]`
-   - Up: `gate_up_proj_bias[expert, intermediate_size:2*intermediate_size]`
+   - Gate: `gate_up_proj_bias[expert, 0::2]`
+   - Up: `gate_up_proj_bias[expert, 1::2]`
    - Down: `down_proj_bias[expert, :]`
 4. پس از تأیید این مقایسه‌ها، یک تبدیل آزمایشی محدود انجام دهید. تبدیل کامل فقط پس از موفقیت تست‌های قبلی انجام شود.
 

@@ -1,0 +1,39 @@
+diff --git a/exllamav3/modules/linear.py b/exllamav3/modules/linear.py
+--- a/exllamav3/modules/linear.py
++++ b/exllamav3/modules/linear.py
+@@ -397,20 +397,29 @@
+             if self.ftranspose_after_load:
+                 weight = weight.T.contiguous()
+             # pad_out expects (in_features, out_features) orientation
+             weight = self.pad_out(weight)
+             if self.weight_scale != 1.0:
+                 weight = (weight.float() * self.weight_scale).to(weight.dtype)
++            # Dense fused expert checkpoints (e.g. GPT-OSS BF16) store the
++            # per-expert bias beside the fused weight as {fkey}_bias.
++            bias = self.config.stc.get_tensor(
++                self.fkey + "_bias",
++                self.device,
++                optional = True,
++                no_defer = True,
++                fidx = self.fidx
++            )
++            if bias is not None:
++                # frange_dim == 0 selects output rows in the fused source layout.
++                # frange_dim == 1 selects input columns and must not slice bias.
++                if self.frange is not None and self.frange_dim == 0:
++                    bias = bias[self.frange[0] : self.frange[1]].contiguous()
++                bias = self.pad_out(bias)
++                if self.weight_scale != 1.0:
++                    bias = (bias.float() * self.weight_scale).to(bias.dtype)
+             self.inner = LinearFP16(
+                 self.in_features,
+                 self.out_features,
+                 weight,
+-                None,
++                bias,
+                 self.full_in_features,
+                 self.full_out_features,
+                 self.first_in_feature,
+                 self.first_out_feature,
+                 out_dtype = self.out_dtype,
+                 key = self.key

@@ -1,7 +1,7 @@
 diff --git a/exllamav3/modules/linear.py b/exllamav3/modules/linear.py
 --- a/exllamav3/modules/linear.py
 +++ b/exllamav3/modules/linear.py
-@@ -397,20 +397,29 @@
+@@ -397,17 +397,34 @@
              if self.ftranspose_after_load:
                  weight = weight.T.contiguous()
              # pad_out expects (in_features, out_features) orientation
